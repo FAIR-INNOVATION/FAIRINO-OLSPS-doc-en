@@ -628,7 +628,7 @@ After the hand-eye calibration is completed, perform precision verification on t
 
 	Accuracy Validation Pose Transformation
 
-3. After successful accuracy verification shooting, click the "Verification Result" button. A pop-up window will appear showing "Error! Unrecognized switch parameter." A comprehensive error value between 0.5mm and 1.0mm indicates that the hand-eye calibration result is good; a value between 1.0mm and 1.5mm indicates acceptable calibration results. Other results represent poor calibration, and recalibration is required.
+3. After successful accuracy verification shooting, click the "Verification Result" button. A pop-up window appears, as shown below. A comprehensive error value between 0.5mm and 1.0mm indicates that the hand-eye calibration result is good; a value between 1.0mm and 1.5mm indicates acceptable calibration results. Other results represent poor calibration, and recalibration is required.
 
 .. figure:: quick_start/30.png
 	:align: center

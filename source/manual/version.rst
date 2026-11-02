@@ -1,27 +1,22 @@
-Version V2.4.0
+Version V2.5.0
 ===================
-Date: 2026-09-28
+Date: 2026-10-27
 
 .. toctree::
     :maxdepth: 5
 
 
-- Added support for teaching weld seams;
-    Path: AIRLab Software Analysis -> Engineering Module Analysis -> Weld Editing
-
-    Description: Teaching weld seams can now be created by manually teaching and recording points without using visual recognition.
-
-- Added support for teaching weld seam editing;
-    Path: AIRLab Software Analysis -> Pop-ups and Other Pages -> Weld Seam Editing Dialog Box
-
-    Description: The editing dialog box now supports teaching weld seams and provides the corresponding entry point and editing workflow.
-
-- Added historical-data secondary recognition for spline model-free construction and fine positioning, as well as supplementary capture for model-free construction;
+- Added a fast-model fine-positioning algorithm for simple workpieces with planar small-gap features;
     Path: AIRLab Software Analysis -> Engineering Module Analysis -> Fine Positioning
 
-    Description: An AIRLab spline template program now requires only one complete acquisition and recognition cycle. Historical data can be reused for subsequent reconstruction and recognition, avoiding repeated robot motion and image capture.
+    Description: For workpieces with planar small-gap features, fine-positioning calculation strategies can now be selected: "Fast Model" or "Average Model". Fast Model is used by default, reducing fine-positioning calculation time by approximately 40% compared with the previous algorithm.
 
-- Optimized the import of surface-based IGES visualization models;
-    Path: AIRLab Software Analysis -> Engineering Module Analysis -> Import Module
+- Added support for groove and small-radius cylinder features;
+    Path: AIRLab Software Analysis -> Pop-ups and Other Pages -> Welding Feature Parameter Settings
 
-    Description: Added support for importing models as surface models and for importing OBJ models, improving visual quality and import speed.
+    Description: Expanded the range of supported welding features to include feature recognition for acute V-shaped grooves and small-radius cylindrical workpieces.
+
+- Optimized the overall AIRLab workflow;
+    Path: AIRLab Software Analysis -> Engineering Module Analysis -> Model Construction
+
+    Description: Integrated SLAM mapping into the Model Construction module with unified model source settings. SLAM modeling programs can now be created and run automatically in Structured Light and Oscillating Line Scan modes. Workpiece Positioning has been moved before Weld Editing so that the module order follows the actual operating sequence.

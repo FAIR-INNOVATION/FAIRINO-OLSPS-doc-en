@@ -557,148 +557,41 @@ If you need to use the "Camera Calibration" and "Ground Segmentation" functions,
 
 	Camera Device Debugging
 
-SLAM mapping
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-First, click the SLAM Mapping Module in the Project Module to configure the method and image capture settings for the entire process. Click the + icon, and the SLAM Mapping Image Capture Settings pop-up window will appear. The main steps of the entire SLAM mapping process are described in detail below.
-
-Step 1: After entering the pop-up window, click the SLAM Mapping Scanning tab. Two sensor options are currently available: Camera and Lidar. The Lidar mode is not yet implemented; please select Camera for now. Two scanning methods are provided: Oscillating Scan and Fixed Scan. Please select Oscillating Scan. Finally, enter a name for the SLAM mapping workpiece model. Do not include Chinese characters in the name, as shown in the figure below.
-
-Oscillating Scan: The camera projects a laser and rotates 120° around the far-point position.
-
-Fixed Scan: The camera moves to the central position and remains stationary; real-time data can be acquired by moving the camera.
-
-.. figure:: analysis/slam1.png
-	:align: center
-	:width: 3.5in
-
-	SLAM Mapping Scanning
-
-Step 2: Start SLAM mapping. Click the SLAM Mapping Scan header, directly drag the robot to the first point, and then click the First Scan button.
-
-After the first capture, continue moving the robot to the next position and click the Scan button. The button will be hidden until the scan is completed and reappear automatically after the scan ends. Repeat the robot movement + scan operation until the SLAM mapping scan of the workpiece is finished. After all scans are completed, click the Rebuild SLAM Map button—the generated model will be displayed in the 3D scene on the main AIRLab interface.
-
-.. figure:: analysis/slam2.png
-	:align: center
-	:width: 6in
-
-	SLAM Mapping Supplementary Image Capture
-
-Step 3: Perform supplementary scanning. If the obtained SLAM map is incomplete, supplementary scanning and reconstruction are required. Click the Supplementary Scan Initialization button under the SLAM Mapping Supplementary Image Capture tab. There is no need to click the First Capture button again. Move the robot to the incomplete area of the model and click the Scan button. After all supplementary scans are completed, click Rebuild SLAM Map to obtain the reconstructed model.
-
-Step 4: Perform SLAM parametric modeling to complete the model. Click Welding (W) — Collision Model Parametric Completion. For detailed steps, follow the instructions in Section 3.7.30 of this manual.
-
-.. figure:: analysis/slam3.png
-	:align: center
-	:width: 3.5in
-
-	Parametric Completion
-
-Step 5: Verify whether the accuracy of the SLAM mapping result meets the requirements, as shown in the figure. After the SLAM map is successfully obtained, click Start Verification. Move the robot to a diagonal position of the workpiece and click Verification Capture to take a photo of a three-surface structure on the workpiece. After the photo is taken successfully, move the robot to the opposite diagonal position and click Verification Capture again to take a photo of the three-surface structure at the opposite diagonal of the workpiece.
-
-After both photos are taken successfully, click Obtain Verification Result. The result will be displayed in a pop-up window. If the verification passes, proceed to subsequent operations. If the verification fails, troubleshoot the cause of the accuracy failure and rebuild the SLAM map.
-
-.. figure:: analysis/slam4.png
-	:align: center
-	:width: 6in
-
-	SLAM Mapping Result Accuracy Verification
-
-Step 6: Configure the calculation rule parameters. Open the Welding (W) — Pose Calculation Strategy Settings pop-up window. Set the parameters in Collision Detection and Obstacle Avoidance Planning Rule Configuration, the parameters in Welding Torch Pose Calculation Rule Configuration, and the camera parameters in Camera Pose Calculation Rule Configuration, as shown in the figure below. For details, refer to the Pose Calculation Strategy Settings section of this manual.
-
-.. figure:: analysis/slam5.png
-	:align: center
-	:width: 3.5in
-
-	Pose Calculation Strategy Settings
-
-If an extended axis is imported, also set Distance between Extended Axis Zero Point and Actual Zero Point on the right side of the AIRLab interface. Move the robot to the configured extended-axis zero position, and then move the robot as far as possible toward the outermost position of the extended axis. Set the absolute value of the traveled distance as Distance between Extended Axis Zero Point and Actual Zero Point.
-
-Step 7: Select weld seams. Enter the Weld Editing module, click the + icon to open the Weld Seam Selection pop-up window, and add weld seams according to the Weld Seam Addition instructions in Section 3.7.11.
-
-.. important::
-	If a Weld Seam Addition Failed prompt appears after clicking Confirm, it indicates that the algorithm has no qualified recommended pose for the weld seam. You need to select the weld seam in the weld seam list, open the Weld Seam Editing pop-up window, and manually teach the welding poses of the start point, end point and safety point of the weld seam. For the introduction of the Weld Seam Editing pop-up window, refer to Section 3.6.11 in this manual.
-
-Step 8: After completing the addition of weld seams, enter the Fine Positioning module and click the Fine Positioning header. In the menu shown below, select Set Automatic Camera Pose Screening Strategy. The Shooting Pose Screening Settings pop-up window appears. After setting the parameters, click Confirm.
-
-Enable Filtering: When enabled, AIRLab will further filter the algorithm-recommended fine positioning image capture poses. It is recommended to enable this function.
-
-Enable Joint Pose Filtering: Serves the same purpose as the item in the Weld Seam Selection pop-up window—prevents collisions or inaccessibility caused by large changes in the robot s pose during fine positioning image capture. Setting Method: Move the robot to a position near the first weld seam, adjust the robot joints to the image capture pose, check the current J3 and J5 joint values of the robot on the right interface of AIRLab, and determine the selection of J3 Joint Angle and J5 Joint Angle in the figure based on these values.
-
-Enable Collision Detection Filtering: Prevents collisions between the recommended image capture pose and the workpiece or the robot itself. It is recommended to enable this function.
-
-Enable Path Planning Filtering: When enabled, AIRLab will reference the previous image capture position to filter the current one, ensuring a collision-free path between the two positions. It is recommended to enable this function.
-
-.. figure:: analysis/slam8.png
-	:align: center
-	:width: 6in
-
-	Fine Positioning Menu
-
-.. figure:: analysis/slam9.png
-	:align: center
-	:width: 6in
-
-	SLAM Image Capture Pose Filter Condition Settings
-
-Step 9: Obtain automatic image capture poses. Click the Fine Positioning header and select Obtain Automatic Image Capture Poses from the menu. AIRLab calculates and provides the fine positioning image capture positions that meet the filter conditions. Positions that pass the filter are automatically added to the fine positioning list. For positions that fail the filter, the interface displays the failure reason and corresponding weld seam number. The solution is described in Step 10.
-
-.. figure:: analysis/slam10.png
-	:align: center
-	:width: 6in
-
-	Obtain Automatic Image Capture Poses
-
-Step 10: After automatic image capture pose acquisition is complete, click the + icon to open the Fine Positioning pop-up window, as shown below. To configure a fine positioning parameter node, enter the parameters and click Confirm. To perform collision detection on the added capture positions, set Enable Collision Detection to Yes. Enabling this option is recommended.
-
-For positions that failed the filter in the previous step, perform manual teaching here. Click Add New Capture Point. AIRLab records the robot's current position and adds it to the end of the fine positioning list. According to the weld seam number of the failed position, select the newly added position and click the ↑ icon to move it to the correct location.
-
-.. important::
-	Manually add several transition points at the end of the fine positioning position list to ensure the robot can safely return from the capture end point of the last weld seam to the capture start point of the first weld seam.
-
-.. figure:: analysis/slam11.png
-	:align: center
-	:width: 3.5in
-
-	Fine Positioning Pop-up Window
-
-Step 11: Perform obstacle-free trajectory planning for the fine positioning points. Click the Fine Positioning header and select Obstacle Avoidance Planning from the menu. Wait for the AIRLab planning result. If planning succeeds, open the menu and click Generate Trajectory to display the planned trajectory. If planning fails, AIRLab displays the name of the failed point. You can modify the point or add a transition point.
-
-To modify a point, enter the Position Information module, find and select the failed point, open the Position Information Modification pop-up window, modify the point, and save it.
-
-To add a transition point, select the failed point and click Add Transition Point Before Current Point in the pop-up menu. The Add Path Point pop-up window appears, as shown below.
-
-.. figure:: analysis/slam12.png
-	:align: center
-	:width: 6in
-
-	Failed Point in Obstacle-Free Trajectory Planning
-
-Step 12: Run the fine positioning program. Click the Fine Positioning header and select Run Program from the menu.
-
-Step 13: After the fine positioning program runs successfully, enter the Program module and click the Program header, as shown below. If obstacle-free trajectory planning is required, first click Obstacle Avoidance Planning in the menu. After planning succeeds, click Generate Trajectory to check whether the trajectory is correct. After confirming the trajectory, click Run Program to start welding.
-
-.. important::
-	After the program is generated, do not modify the program nodes; do not modify the list information of weld seam editing unless necessary. If the weld seam order in the weld seam list is modified or weld seams are added/deleted, return to Step 8 and reconfigure the relevant settings.
-
-.. figure:: analysis/slam13.png
-	:align: center
-	:width: 6in
-
-	Run Program
-
 Model Construction
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-If the workpiece to be welded does not have a model file, perform model-free construction first. Otherwise, directly import the workpiece model and proceed to the weld editing operations described in Section 3.5.4.
+The Model Construction module obtains the workpiece model, weld seams, and surface-structure information. If no workpiece model file is available, use Real-Time Scan or SLAM to acquire workpiece data and construct a model. If model or process files are available, select 3D File Parsing. SLAM mapping is performed within the Model Construction module.
 
-1. First, create a model-free construction program.
+Click "Model Construction" in the project module area to open the model construction page, as shown below.
 
-Click Project Module - Model Construction.
-
-.. figure:: analysis/44.png
+.. figure:: analysis/model_construction_overview.png
 	:align: center
 	:width: 6in
 
 	Project Module - Model Construction
+
+Model Construction Settings
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Click the settings icon to the right of the "Model Construction" header to open the Model-Free Construction Settings dialog. Select "Model Source" under "Modeling Settings". For Real-Time Scan or SLAM, also select the acquisition device and capture mode according to the actual equipment, then click "Set" to apply the configuration.
+
+"Model Source" provides three methods:
+
+- Real-Time Scan: Teach capture and move nodes, then run the program to acquire workpiece data and perform model-free construction.
+- 3D File Parsing: Parse an existing model file, process file, or model process compressed package.
+- SLAM: Acquire and stitch point clouds using structured light, oscillating line scan, or fixed line scan to construct the workpiece model.
+
+.. figure:: analysis/model_source_selection.png
+	:align: center
+	:width: 3.5in
+
+	Model Construction Settings - Model Source
+
+When Real-Time Scan is selected, the dialog retains "Supplementary Capture Settings" and "Advanced Parameters". When SLAM is selected, the corresponding modeling settings are displayed. In SLAM mode, the acquisition device is "End camera" in the default software mode and "Extended Axis + End Camera" in master mode.
+
+Real-Time Scan Modeling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Set "Model Source" to "Real-Time Scan", then follow these steps to create and run a model-free construction program.
+
+1. Create a model-free construction program.
 
 Click the plus sign. The Model-Free Construction pop-up appears as shown below. If a non-spline feature is selected in Welding Feature Parameter Configuration, the pop-up is as shown in the first figure below. If a spline feature is selected, the pop-up is as shown in the second figure.
 
@@ -771,7 +664,7 @@ To edit a node, select it and click the pencil-shaped "Edit" icon. The correspon
 
 	Edit Model Construction Node - Model Construction Node
 
-If model-free construction parameters need to be configured before running the program, click the first icon button to open the Model-Free Construction Settings pop-up. Modify the parameters under "Advanced Parameters", and then click "Set Parameters" to issue the new parameters.
+If model-free construction parameters need to be configured before running the program, click the settings icon to the right of the "Model Construction" header to open the Model-Free Construction Settings pop-up. Modify the parameters under "Advanced Parameters", and then click "Set Parameters" to issue the new parameters.
 
 If unreasonable model construction parameter settings cause weld seam acquisition to fail, configure the parameters and then click "Rebuild Model". AIRLab issues the model-free historical-data secondary-recognition command and reacquires the model data using the updated parameters.
 
@@ -779,17 +672,7 @@ If unreasonable model construction parameter settings cause weld seam acquisitio
 	:align: center
 	:width: 3.5in
 
-	Add Model Construction Parameter Node
-
-To construct the model from an existing file instead of scanning in real time, select "3D File Parsing" under "Model Source", as shown below.
-
-.. figure:: analysis/3d_prase2.png
-	:align: center
-	:width: 3.5in
-
-	Model Source - 3D File Parsing
-
-Three file types are available: "Model File", "Process File", and "Model Process Compressed Package". If "Model File" or "Model Process Compressed Package" is selected, enter the parameters required to parse the model data: "Minimum Retained Length of Flat Cylindrical Arc Weld Seam" and "Minimum Retained Length of Flat Cylindrical Straight Weld Seam". For details about 3D parsing, see Section 3.7.17.
+	Historical Data Secondary Recognition - Rebuild Model
 
 2. Run the model-free construction program.
 
@@ -833,28 +716,355 @@ After the model-free construction program finishes, the generated workpiece mode
 
 	Model-Free Workpiece Constructed Successfully
 
-If the model is incomplete, capture the missing areas and then click "Get Model Data" to reacquire the supplemented model. Repeat until the model-free workpiece model is created correctly.
+If the model is incomplete, use "Supplementary Capture" in the Model Construction function menu to capture the missing areas, then click "Get Model Data" to update the model. Repeat until the model-free workpiece model is created correctly.
 
-3. Model construction function options.
+3D File Parsing
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+To obtain a workpiece model from existing files, select "3D File Parsing" under "Model Source", as shown below.
 
-Click the Model-Free Construction module to access options such as Get Model Data. The function of each option is described below.
+.. figure:: analysis/3d_prase2.png
+	:align: center
+	:width: 3.5in
 
-- Supplementary Capture: If the workpiece model generated by the model-free construction program has incomplete areas, move the robot to each area that requires additional capture and click "Supplementary Capture". After all additional captures are complete, click "Get Model Data" to import the supplemented workpiece model again.
+	Model Source - 3D File Parsing
 
-- Get Model Data: Click "Get Model Data". After clearing the model data, click this option to reacquire the model-free workpiece model.
+Three file types are available: "Model File", "Process File", and "Model Process Compressed Package". If "Model File" or "Model Process Compressed Package" is selected, enter the parameters required to parse the model data: "Minimum Retained Length of Flat Cylindrical Arc Weld Seam" and "Minimum Retained Length of Flat Cylindrical Straight Weld Seam". For details about 3D parsing, see Section 3.7.17.
 
-- Clear Model Data: Click "Clear Model Data" to remove the model-free workpiece model from the 3D scene.
+SLAM Modeling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+First select the SLAM feature that matches the workpiece in Welding Feature Parameter Configuration. In Model Construction Settings, set "Model Source" to "SLAM", select the acquisition device and capture mode, and click "Set". Click the "+" icon on the Model Construction page to open the SLAM Model Construction Node dialog. Its contents change with the capture mode.
 
-- Run Program: Click "Run Program" to run the program in the current Model-Free Construction module.
+**1. Structured Light and Oscillating Line Scan**
+
+When the capture mode is "Structured Light" or "Oscillating Line Scan", the dialog contains "SLAM Capture Node" and "SLAM Modeling Node" sections. "First Capture", "Normal Capture", and "Supplementary Capture" ("Supp. Capture" in the figure) are mutually exclusive; select only one type for each capture operation.
+
+You can record program nodes first and run the completed program to acquire data, or acquire data immediately while teaching the nodes. The two buttons have the following functions:
+
+- "Add Node" under "SLAM Capture Node": Record the current point and capture type and add the node to the Model Construction program without capturing an image immediately.
+- "Capture & Add": Immediately capture an image and stitch the point cloud at the current point, and record the corresponding program node.
+
+Step 1: Move the robot to the first suitable capture position on the workpiece. Select "Capture at Current Point" and "First Capture". Click "Capture & Add" to acquire data immediately, or click "Add Node" to prepare the program first.
+
+.. figure:: analysis/slam_photo_first_node.png
+	:align: center
+	:width: 3.5in
+
+	SLAM Model Construction Node - First Capture
+
+Step 2: Move the robot to the next capture position, select "Normal Capture", and add the node in the same way. Repeat movement and capture until the entire workpiece is covered, especially the areas to be welded. At transition positions where only movement is required, clear "Capture at Current Point" and click "Add Node" to record a move node.
+
+.. figure:: analysis/slam_photo_regular_node.png
+	:align: center
+	:width: 3.5in
+
+	SLAM Model Construction Node - Normal Capture
+
+Step 3: Enter "Model Name" under "SLAM Modeling Node". For a symmetrical workpiece, enable "Completeness Check" and ensure that the entire workpiece is captured. Missing scans affect the completeness check result.
+
+- Click "Add Node" in this section to add a Model Construction node. The program should end with a Model Construction node.
+- If all data has already been acquired using "Capture & Add", click "Get Model Result" to construct the model and import it into the AIRLab 3D scene.
+
+.. figure:: analysis/slam_model_build_node.png
+	:align: center
+	:width: 3.5in
+
+	SLAM Modeling Node - Model Name and Modeling Operations
+
+Step 4: If you record nodes first and acquire data later, ensure that the capture nodes and the final Model Construction node have been added. Click the "Model Construction" header and select "Generate Trajectory" to check the motion trajectory. After confirming that it is correct, select "Run Program". The robot performs movement, capture, and modeling according to the program. A program recorded during manual capture and modeling can also be run again automatically in the same way.
+
+.. figure:: analysis/slam_program_run_menu.png
+	:align: center
+	:width: 2.5in
+
+	Model Construction Function Menu - Run SLAM Program
+
+Step 5: Check the generated model, weld seams, and surface-structure information. Red spheres indicate three-surface structures, and blue spheres indicate two-surface structures. If any areas were missed, perform supplementary capture and obtain the modeling result again.
+
+**2. Supplementary Capture for Structured Light and Oscillating Line Scan**
+
+With an existing SLAM model, move the robot to the missing area and open the SLAM Model Construction Node dialog. Select "Capture at Current Point" and "Supplementary Capture". Click "Capture & Add" to capture immediately, or click "Add Node" to record a supplementary capture point for a later program run. The supplementary capture node is automatically inserted after the nearest existing point in the program.
+
+.. figure:: analysis/slam_photo_supplement_node.png
+	:align: center
+	:width: 3.5in
+
+	SLAM Model Construction Node - Supplementary Capture
+
+After supplementary capture, click "Get Model Result" to reconstruct the model, or select "Get Model Data" in the Model Construction function menu to update it. If only supplementary capture nodes have been added, run the program to acquire their data before obtaining the modeling result. Check the updated result and repeat until the model is complete. Supplementary capture requires an existing SLAM model; do not select "First Capture" again.
+
+**3. Fixed Line Scan**
+
+In Model Construction Settings, set "Model Source" to "SLAM" and "Capture Mode" to "Fixed Line Scan", then click "Set". Click the "+" icon. The "SLAM Capture Node" section now displays the scan type, scan control buttons, and scan status. Fixed line scan continuously acquires workpiece data while the robot is moved manually.
+
+Step 1: Select "Normal Scan" and click "Start Scan". Move the robot so that the camera covers the required workpiece areas. Once scanning starts, the button changes to "Pause Scan" and the scan status becomes "In Progress".
+
+.. figure:: analysis/slam_fixed_scan_running.png
+	:align: center
+	:width: 3.5in
+
+	SLAM Fixed Line Scan - Normal Scan in Progress
+
+Step 2: Click "Pause Scan" to pause acquisition. The scan status changes to "Paused" and the button changes to "Continue Scan". Click "Continue Scan" to resume acquisition; the button changes back to "Pause Scan" and the status becomes "In Progress". Repeat pause and continue operations as needed until all scanning is complete.
+
+Step 3: Click "End Scan" to complete point cloud stitching. The button returns to "Start Scan" and the status returns to "Not Started". After stitching finishes, enter the model name under "SLAM Modeling Node", configure the completeness check according to the workpiece, and click "Get Model Result" to construct and import the workpiece model.
+
+Step 4: If the existing model still has missing areas, select "Supplementary Scan" ("Supp. Scan" in the figure), then use "Start Scan - Pause Scan / Continue Scan - End Scan" to scan those areas. Obtain the modeling result again and check the updated workpiece model.
+
+.. figure:: analysis/slam_fixed_scan_supplement.png
+	:align: center
+	:width: 3.5in
+
+	SLAM Fixed Line Scan - Supplementary Scan
+
+**4. SLAM Modeling Accuracy Verification**
+
+When the welding feature is "SLAM - Box" and the model source is "SLAM", the Model-Free Construction Settings dialog displays the "SLAM Mapping Accuracy Verification" section. This section is not displayed for the "SLAM - H-Type" feature. Complete SLAM model construction before verifying its accuracy.
+
+.. figure:: analysis/slam_accuracy_validation.png
+	:align: center
+	:width: 3.5in
+
+	SLAM Box - Modeling Result Accuracy Verification
+
+Step 1: Click "Start Verification". Move the robot to one diagonal corner of the workpiece and click "Verify Capture" to capture a three-surface structure at that position.
+
+Step 2: After a successful capture, move the robot to the opposite diagonal corner and click "Verify Capture" again to capture another three-surface structure.
+
+Step 3: After both captures succeed, click "Get Verify Result" to view the accuracy verification result. Continue with subsequent operations if verification passes. If it fails, follow the prompt to investigate the cause and rebuild the SLAM map.
+
+Model Construction Function Options
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Click the "Model Construction" header to open the function menu. Common options are described below. For SLAM supplementary capture and modeling, also follow the instructions for the corresponding capture mode above.
+
+- Supplementary Capture: After Real-Time Scan modeling, move the robot to a missing area and capture it, then click "Get Model Data" to update the model. After SLAM modeling, use "Supplementary Capture" or "Supplementary Scan" in the SLAM node dialog for the corresponding operation.
+
+- Get Model Data: Click "Get Model Data" to reacquire a constructed workpiece model after its displayed model data has been cleared.
+
+- Clear Model Data: Click "Clear Model Data" to remove the workpiece model from the 3D scene.
+
+- Run Program: Click "Run Program" to run the program in the current Model Construction module.
 
 - Stop Program: Click "Stop Program" to stop the robot immediately.
 
 - Generate Trajectory: Click "Generate Trajectory" to generate the simulated program trajectory in the AIRLab 3D scene.
 
+- Clear Trajectory: Remove the displayed simulated program trajectory from the 3D scene.
+
 - Show Tool: Click "Show Tool" to display the virtual tool model in the AIRLab 3D scene.
 
 - Clear Tool: Click "Clear Tool" to remove the virtual tool model from the AIRLab 3D scene.
 
+Operations after Modeling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+After confirming that the model and weld seam information are correct, follow the subsequent Workpiece Positioning, Weld Editing, Fine Positioning, and Program sections to complete positioning, editing, and welding program execution.
+
+For SLAM workpieces, open "Welding (W) - Collision Model Parametric Completion" if the model used for collision detection needs to be completed. For details, see Collision Model Parametric Completion. Configure welding poses, capture poses, collision detection, and obstacle avoidance planning parameters in Pose Calculation Strategy Settings.
+
+If an extended axis is imported, also set "Distance between Extended Axis Zero Point and Actual Zero Point" on the right side of the AIRLab interface. Move the robot to the configured extended-axis zero position, then move it as far as possible toward the outermost extended-axis position. Enter the absolute value of the traveled distance for this parameter.
+
+.. important::
+	If adding a weld seam on a SLAM workpiece fails, a qualified recommended pose may be unavailable. Select the weld seam in the list, open the Weld Seam Editing dialog, and manually teach the welding poses of its start point, end point, and safety point. See Weld Seam Editing Dialog for details.
+
+.. important::
+	After the SLAM workflow generates the welding program, do not directly modify its generated program nodes. Avoid changing the weld seam list unless necessary. If you reorder, add, or delete weld seams, configure the capture pose filtering strategy again, obtain the fine positioning capture poses, complete fine positioning, and regenerate the welding program.
+
+Workpiece positioning
+~~~~~~~~~~~~~~~~~~~~~~~~
+After importing or constructing the workpiece model, perform workpiece positioning before editing the weld seams to be welded.
+First create a workpiece positioning program.
+Click Project Module - Workpiece Positioning, then click the plus sign under Workpiece Positioning. The workpiece positioning page appears, as shown below.
+
+.. figure:: analysis/regisiter_addnode1.png
+	:align: center
+	:width: 3in
+
+	Workpiece Positioning Add Node Dialog
+
+The workpiece positioning program contains four node types: Workpiece Positioning Parameter Node, Capture Node, Move Node, and Coarse Positioning Node. The parameter, capture, and move nodes are added in the same way as the corresponding nodes in Real-Time Scan Modeling. See Real-Time Scan Modeling under Model Construction for details.
+
+.. important::
+	For symmetrical workpieces, it is only necessary to capture the point cloud of the workpiece section indicated by the red cutting line in the interface, as shown below.
+
+.. figure:: analysis/wp_pcl_display.png
+	:align: center
+	:width: 6in
+
+	Point Cloud Display and Symmetrical Workpiece Prompt
+
+Add a rough positioning node: After adding multiple sets of "movement + photo" nodes, add a rough positioning node and select a workpiece positioning algorithm. The rough positioning algorithms include Model-based, Cylinder Positioning, Depth Model, Depth Model 2, and Plug Recognition. The applicable scenarios for each algorithm are as follows:
+
+- Model-based: Used for rough positioning of workpieces after model-free construction or workpiece import.
+
+- Cylinder Positioning: Not yet available.
+
+- Depth Model: Used for workpiece recognition in the automatic cycle operation of template programs.
+
+- Depth Model 2: Applicable to the same scenarios as "Model-based", used for rough positioning of workpieces after model-free construction or workpiece import.
+
+- Plug Recognition: Used for recognition and positioning of plug workpieces.
+
+After selecting the workpiece positioning algorithm, click "Confirm", and a "Rough Positioning" node will be generated under the workpiece positioning program.
+
+.. figure:: analysis/regisiter_addnode2.png
+	:align: center
+	:width: 6in
+
+	Add Coarse Positioning Node
+
+After adding these nodes, you can adjust the added nodes as needed. Once completed, the workpiece positioning program will be successfully created.The entire program functions as follows:The robot will move to multiple capture positions and take photos until the workpiece is fully captured. Then, the program will perform coarse positioning of the workpiece.The created workpiece positioning program is shown in the figure below.
+
+.. figure:: analysis/58.png
+	:align: center
+	:width: 2.5in
+
+	Workpiece Positioning Program
+
+.. important::
+	As with Model Construction, add a Workpiece Positioning Parameter Node if the positioning parameters need to be modified. This node is inserted before the first node by default, so its parameter configuration command is issued before the rest of the program.
+
+If you need to modify a workpiece positioning node, select the target node in the program tree, click the "Edit" (pencil-shaped) button above, make the modifications as needed, and save, as shown in the figures below.
+
+.. figure:: analysis/coarse_position_edit1.png
+	:align: center
+	:width: 6in
+
+	Workpiece Positioning Node Modification – Parameter Node
+
+.. figure:: analysis/coarse_position_edit2.png
+	:align: center
+	:width: 6in
+
+	Workpiece Positioning Node Modification – Move Node
+
+.. figure:: analysis/coarse_position_edit3.png
+	:align: center
+	:width: 6in
+
+	Workpiece Positioning Node Modification – Positioning Node
+
+After creating the workpiece positioning program, click the "Workpiece Positioning" module. Options such as "Run Program" have the same functions as the corresponding Model Construction options. See Model Construction Function Options for details.
+
+If no error occurs during the execution of the workpiece positioning program, a colored point cloud of the workpiece will be displayed on the interface upon completion.The meaning of the point cloud colors is as follows:1.Green: Workpiece positioning angle error < 5°;2.Yellow: 5° ≤ Workpiece positioning angle error ≤ 10°;3.Red: Workpiece positioning angle error > 10°.
+
+.. important::
+	The colors only represent the visualization of the angle error result and do not affect the actual registration result. The registration result depends only on the actually calculated registration accuracy and overlap rate.
+
+.. figure:: analysis/point_clound_green.png
+	:align: center
+	:width: 3in
+
+	Successful Workpiece Positioning – Green Workpiece Point Cloud
+
+.. figure:: analysis/point_clound_color.png
+	:align: center
+	:width: 3in
+
+	Successful Workpiece Positioning – Colored Workpiece Point Cloud
+
+If workpiece positioning fails, the interface will display a visualization result of the registration error, where blue represents the workpiece positioning point cloud and white represents the workpiece model point cloud, with a corresponding prompt popup window appearing at the same time.The specific workpiece positioning error types are divided into the following three categories:
+
+1. Low point cloud registration coverage but qualified accuracy, with misalignment.Message: Point cloud registration failed. Local registration accuracy is qualified, but the overall overlapping area is insufficient, and there is a risk of point cloud misalignment. Please compare with the model point cloud, adjust the shooting angle, and perform workpiece positioning again.As shown in the figure below.
+
+2. High point cloud registration coverage but low accuracy, with local roughness.Message: Point cloud registration failed. The overall overlapping area is qualified, but local registration accuracy is insufficient. Please compare with the model point cloud, check whether feature areas were over captured or under captured, and perform workpiece positioning again.As shown in the figure below.
+
+3. Both point cloud registration coverage and accuracy are low.Message: Point cloud registration failed. Both registration accuracy and overlapping area are unqualified. Please compare with the model point cloud, adjust the shooting angle, and perform workpiece positioning again.As shown in the figure below.
+
+.. figure:: analysis/error_1.png
+	:align: center
+	:width: 6in
+
+	Workpiece Positioning Error – Type 1
+
+.. figure:: analysis/error_2.png
+	:align: center
+	:width: 2.5in
+
+	Workpiece Positioning Error – Type 2
+
+.. figure:: analysis/error_3.png
+	:align: center
+	:width: 6in
+
+	Workpiece Positioning Error – Type 3
+
+If workpiece positioning fails and the above problems occur, please re-position according to the error message instructions.If the above problems persist and cannot be resolved, or if other issues arise, please contact after-sales personnel and retain the current data.
+
+.. figure:: analysis/59.png
+	:align: center
+	:width: 2.5in
+
+	Click the Workpiece Positioning Module
+
+- Reposition: After issuing the workpiece positioning parameters, click "Reposition" to acquire positioning data using the modified parameters.
+
+- Generate Workpiece Positioning Program: Automatically generate a workpiece positioning program from the capture points created during model construction.
+
+- Clear Cutting Point Cloud: Remove the cutting point cloud of a symmetrical workpiece from the 3D scene.
+
+.. figure:: analysis/clear_cut_pcd.png
+	:align: center
+	:width: 6in
+
+	Clear Cutting Point Cloud
+
+- Display Cutting Point Cloud: Show the cutting point cloud of a symmetrical workpiece in the 3D scene.
+
+.. figure:: analysis/display_cut_pcd.png
+	:align: center
+	:width: 6in
+
+	Display Cutting Point Cloud
+
+Click "Generate Trajectory" to view the simulated trajectory of the workpiece positioning program. After confirming that the trajectory is correct, click "Run Program" to perform coarse workpiece positioning. When the program finishes successfully, the workpiece is moved to its actual position relative to the robot, as shown below.
+
+.. figure:: analysis/60.png
+	:align: center
+	:width: 6in
+
+	Workpiece Positioning Program Completed
+
+Welding Instructions for Plunger Workpieces
+
+Step 1: Add the plunger process, and set up the filling process, reinforcement process, arc starting process, and arc ending process.
+
+.. figure:: analysis/93.png
+	:align: center
+	:width: 3in
+
+	Adding the plunger process
+
+Step 2: Edit the workpiece positioning program and run it.
+
+Open the AIRLab welding software system and import the project. Edit the workpiece positioning program by adding nodes for movement, photographing, and plunger recognition.
+
+.. figure:: analysis/pluger2.png
+	:align: center
+	:width: 3in
+
+	Plunger Workpiece Positioning Program
+
+Run the workpiece positioning program to position the plunger workpiece and identify the plunger weld seams. The 3D scene displays the workpiece model and weld seam information of the plunger, as shown in the figure.
+
+.. figure:: analysis/pluger1.png
+	:align: center
+	:width: 3in
+
+	Workpiece positioning result for the plunger workpiece
+
+Step 3: Add the plunger weld seams to be welded, and bind the plunger process to the selected plunger weld seams.
+
+Step 4: After adding all plunger weld seams to be welded, click "Weld Seam Editing → Run Program". A plunger welding program will be generated under the program node.
+
+Step 5: Click "Program → Generate Trajectory". The welding trajectory will be generated in the 3D scene.
+
+.. figure:: analysis/pluger3.png
+	:align: center
+	:width: 3in
+
+	Welding simulation trajectory for the plunger workpiece
+
+Step 6: After confirming that the trajectory is correct, proceed with simulation and then perform a simulated welding test.
 
 Weld editing
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -1069,7 +1279,7 @@ First, set the Start Point and End Point, ensuring they fall within the range of
 
 	Add Segmented Weld Seam
 
-If additional segments need to be added to the current weld seam, reset the Start Point and End Point and follow the same steps as above, as shown in the figure below. 
+If additional segments need to be added to the current weld seam, reset the Start Point and End Point and follow the same steps as above, as shown in the figure below.
 
 .. important::
 	Segmentation must be complete, and the end point of one segment must coincide with the start point of the next segment.
@@ -1102,207 +1312,12 @@ If the weld needs to be re-edited, select the weld, click the edit icon at the t
 
 	Weld Seam Editing--Spline Weld Seam
 
-The meaning of each editing item in Weld Seam Editing is detailed in Section 3.6.9. Perform workpiece positioning or fine positioning operations only after all weld seams have been edited.
+The meaning of each editing item is described in Section 3.7.11, Weld Seam Editing Dialog. After editing all weld seams, proceed to fine positioning.
 
 .. important::
 	For the editing of plug workpieces, it is only necessary to bind the plug workpiece process.
 
-After completing the weld seam editing for plug workpieces, click the "Weld Seam Editing" module and then click the "Generate Welding Program" button. A plug welding program will be generated under the "Program" node. Subsequent operations such as generating trajectories for the created welding nodes or running the program can be performed; details are provided in Section 3.4.6.
-
-Workpiece positioning
-~~~~~~~~~~~~~~~~~~~~~~~~
-Workpiece positioning: After editing all the welds to be welded, workpiece positioning is required. Firstly, it is necessary to create a workpiece positioning program; Click on the workpiece positioning module, click on the plus sign under workpiece positioning, and the AIRLab interface will display the workpiece positioning page as shown in the figure.
-
-.. figure:: analysis/regisiter_addnode1.png
-	:align: center
-	:width: 3in
-
-	Workpiece Positioning Add Node Dialog
-
-The workpiece positioning program contains four node types: Workpiece Positioning Parameter Node, Capture Node, Move Node, and Coarse Positioning Node. The parameter, capture, and move nodes are added in the same way as the corresponding nodes in the Model Construction module. See the Model Construction section for details.
-
-.. important::
-	For symmetrical workpieces, it is only necessary to capture the point cloud of the workpiece section indicated by the red cutting line in the interface, as shown below.
-
-.. figure:: analysis/wp_pcl_display.png
-	:align: center
-	:width: 6in
-
-	Point Cloud Display and Symmetrical Workpiece Prompt
-
-Add a rough positioning node: After adding multiple sets of "movement + photo" nodes, add a rough positioning node and select a workpiece positioning algorithm. The rough positioning algorithms include Model-based, Cylinder Positioning, Depth Model, Depth Model 2, and Plug Recognition. The applicable scenarios for each algorithm are as follows:
-
-- Model-based: Used for rough positioning of workpieces after model-free construction or workpiece import.
-  
-- Cylinder Positioning: Not yet available.
-  
-- Depth Model: Used for workpiece recognition in the automatic cycle operation of template programs.
-  
-- Depth Model 2: Applicable to the same scenarios as "Model-based", used for rough positioning of workpieces after model-free construction or workpiece import.
-  
-- Plug Recognition: Used for recognition and positioning of plug workpieces.
-  
-After selecting the workpiece positioning algorithm, click "Confirm", and a "Rough Positioning" node will be generated under the workpiece positioning program.
-
-.. figure:: analysis/regisiter_addnode2.png
-	:align: center
-	:width: 6in
-
-	Add Coarse Positioning Node
-
-After adding these nodes, you can adjust the added nodes as needed. Once completed, the workpiece positioning program will be successfully created.The entire program functions as follows:The robot will move to multiple capture positions and take photos until the workpiece is fully captured. Then, the program will perform coarse positioning of the workpiece.The created workpiece positioning program is shown in the figure below.
-
-.. figure:: analysis/58.png
-	:align: center
-	:width: 2.5in
-
-	Workpiece Positioning Program
-
-.. important::
-	As with Model Construction, add a Workpiece Positioning Parameter Node if the positioning parameters need to be modified. This node is inserted before the first node by default, so its parameter configuration command is issued before the rest of the program.
-
-If you need to modify a workpiece positioning node, select the target node in the program tree, click the "Edit" (pencil-shaped) button above, make the modifications as needed, and save, as shown in the figures below.
-
-.. figure:: analysis/coarse_position_edit1.png
-	:align: center
-	:width: 6in
-
-	Workpiece Positioning Node Modification – Parameter Node
-
-.. figure:: analysis/coarse_position_edit2.png
-	:align: center
-	:width: 6in
-
-	Workpiece Positioning Node Modification – Move Node
-
-.. figure:: analysis/coarse_position_edit3.png
-	:align: center
-	:width: 6in
-
-	Workpiece Positioning Node Modification – Positioning Node
-
-After creating the workpiece positioning program, click the "Workpiece Positioning" module. Options such as "Run Program" have the same functions as those in the Model Construction module.
-
-If no error occurs during the execution of the workpiece positioning program, a colored point cloud of the workpiece will be displayed on the interface upon completion.The meaning of the point cloud colors is as follows:1.Green: Workpiece positioning angle error < 5°;2.Yellow: 5° ≤ Workpiece positioning angle error ≤ 10°;3.Red: Workpiece positioning angle error > 10°.
-
-.. important::
-	The colors only represent the visualization of the angle error result and do not affect the actual registration result. The registration result depends only on the actually calculated registration accuracy and overlap rate.
-
-.. figure:: analysis/point_clound_green.png
-	:align: center
-	:width: 3in
-
-	Successful Workpiece Positioning – Green Workpiece Point Cloud
-
-.. figure:: analysis/point_clound_color.png
-	:align: center
-	:width: 3in
-
-	Successful Workpiece Positioning – Colored Workpiece Point Cloud
-
-If workpiece positioning fails, the interface will display a visualization result of the registration error, where blue represents the workpiece positioning point cloud and white represents the workpiece model point cloud, with a corresponding prompt popup window appearing at the same time.The specific workpiece positioning error types are divided into the following three categories:
-
-1. Low point cloud registration coverage but qualified accuracy, with misalignment.Message: Point cloud registration failed. Local registration accuracy is qualified, but the overall overlapping area is insufficient, and there is a risk of point cloud misalignment. Please compare with the model point cloud, adjust the shooting angle, and perform workpiece positioning again.As shown in the figure below.
-
-2. High point cloud registration coverage but low accuracy, with local roughness.Message: Point cloud registration failed. The overall overlapping area is qualified, but local registration accuracy is insufficient. Please compare with the model point cloud, check whether feature areas were over captured or under captured, and perform workpiece positioning again.As shown in the figure below.
-
-3. Both point cloud registration coverage and accuracy are low.Message: Point cloud registration failed. Both registration accuracy and overlapping area are unqualified. Please compare with the model point cloud, adjust the shooting angle, and perform workpiece positioning again.As shown in the figure below.
-
-.. figure:: analysis/error_1.png
-	:align: center
-	:width: 6in
-
-	Workpiece Positioning Error – Type 1
-
-.. figure:: analysis/error_2.png
-	:align: center
-	:width: 2.5in
-
-	Workpiece Positioning Error – Type 2
-
-.. figure:: analysis/error_3.png
-	:align: center
-	:width: 6in
-
-	Workpiece Positioning Error – Type 3
-
-If workpiece positioning fails and the above problems occur, please re-position according to the error message instructions.If the above problems persist and cannot be resolved, or if other issues arise, please contact after-sales personnel and retain the current data.
-
-.. figure:: analysis/59.png
-	:align: center
-	:width: 2.5in
-
-	Click the Workpiece Positioning Module
-
-- Reposition: After issuing the workpiece positioning parameters, click "Reposition" to acquire positioning data using the modified parameters.
-
-- Generate Workpiece Positioning Program: Automatically generate a workpiece positioning program from the capture points created during model construction.
-
-- Clear Cutting Point Cloud: Remove the cutting point cloud of a symmetrical workpiece from the 3D scene.
-
-.. figure:: analysis/clear_cut_pcd.png
-	:align: center
-	:width: 6in
-
-	Clear Cutting Point Cloud
-
-- Display Cutting Point Cloud: Show the cutting point cloud of a symmetrical workpiece in the 3D scene.
-
-.. figure:: analysis/display_cut_pcd.png
-	:align: center
-	:width: 6in
-
-	Display Cutting Point Cloud
-
-Click "Generate Trajectory" to view the simulated trajectory of the workpiece positioning program. After confirming that the trajectory is correct, click "Run Program" to perform coarse workpiece positioning. When the program finishes successfully, the workpiece is moved to its actual position relative to the robot, as shown below.
-
-.. figure:: analysis/60.png
-	:align: center
-	:width: 6in
-
-	Workpiece Positioning Program Completed
-
-Welding Instructions for Plunger Workpieces
-
-Step 1: Add the plunger process, and set up the filling process, reinforcement process, arc starting process, and arc ending process.
-
-.. figure:: analysis/93.png
-	:align: center
-	:width: 3in
-
-	Adding the plunger process
-
-Step 2: Edit the workpiece positioning program and run it.
-
-Open the AIRLab welding software system and import the project. Edit the workpiece positioning program by adding nodes for movement, photographing, and plunger recognition. 
-
-.. figure:: analysis/pluger2.png
-	:align: center
-	:width: 3in
-
-	Plunger Workpiece Positioning Program
-
-Run the workpiece positioning program to position the plunger workpiece and identify the plunger weld seams. The 3D scene displays the workpiece model and weld seam information of the plunger, as shown in the figure.
-
-.. figure:: analysis/pluger1.png
-	:align: center
-	:width: 3in
-
-	Workpiece positioning result for the plunger workpiece
-
-Step 3: Add the plunger weld seams to be welded, and bind the plunger process to the selected plunger weld seams.
-
-Step 4: After adding all plunger weld seams to be welded, click "Weld Seam Editing → Run Program". A plunger welding program will be generated under the program node.
-
-Step 5: Click "Program → Generate Trajectory". The welding trajectory will be generated in the 3D scene.
-
-.. figure:: analysis/pluger3.png
-	:align: center
-	:width: 3in
-
-	Welding simulation trajectory for the plunger workpiece
-
-Step 6: After confirming that the trajectory is correct, proceed with simulation and then perform a simulated welding test.
+After completing the weld seam editing for plug workpieces, click the "Weld Seam Editing" module and then click the "Generate Welding Program" button. A plug welding program will be generated under the "Program" node. Subsequent operations such as generating trajectories for the created welding nodes or running the program can be performed; see the Program section for details.
 
 Fine pose
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1384,6 +1399,22 @@ If you are teaching a transition point that only needs to be added at the end of
 
 .. important::
 	Please manually add several transition points at the end of the fine positioning point list to ensure that the robot can safely return from the capture endpoint of the last weld to the capture start point of the first weld.
+
+When a project's welding features are Non-spline Feature → General Plane → Small Gap (feature code 1013), the Fine Positioning Vision Parameter Settings area includes a Precision Positioning Strategy option. Select Fast Model or Average Model; the parameter settings shown change with the selected strategy, as illustrated below.
+
+Selecting Fast Model displays two parameters: Plane-to-Plane Intersection Distance Threshold and Number of Point Cloud Clusters Retained. Selecting Average Model displays the full set of vision parameter settings.
+
+.. figure:: analysis/fine_position_strategy_fast.png
+	:align: center
+	:width: 2.5in
+
+	General Plane–Small Gap (1013) Project – Fast Model Parameter Settings
+
+.. figure:: analysis/fine_position_strategy_average.png
+	:align: center
+	:width: 2.5in
+
+	General Plane–Small Gap (1013) Project – Average Model Parameter Settings
 
 If you need to modify a node in the fine positioning list, select the node in the list and click the "Edit" icon button. After editing the corresponding parameters, save the changes, as shown in the figures below.
 
@@ -2620,7 +2651,7 @@ Import Function:Click the "Select File" button to choose the data package to be 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 If the user needs to perform welding on a model that has already been built in AIRLab, the software provides the “3D File Parsing” function, which replaces the previous “Model Construction” step and simplifies the workflow. The usage is as follows:
 
-Step 1: Following the model source options described in Section 3.5.3, select the file type and fill in the corresponding parameters according to the actual model conditions.
+Step 1: Follow the 3D File Parsing instructions under Model Construction to select the file type and enter the corresponding parameters according to the actual model conditions.
 
 Step 2: Click the "Select" button in the pop-up window. A selection interface will appear. Choose the file to be parsed, then click "Open" again to complete the file selection. The process is shown in the figure below.
 
@@ -2646,7 +2677,7 @@ Step 4: After the progress is completed, the corresponding 3D model of the workp
 
 	“3D File Parsing” result display
 
-Step 5: For subsequent operations, please refer to Section 3.5.3 Weld Seam Editing, Section 3.5.4 Workpiece Positioning, and Section 3.5.5 Automatic Photo Pose, to complete the following welding process.
+Step 5: Follow the Workpiece Positioning, Weld Editing, and Fine Positioning sections to complete the subsequent welding operations.
 
 Multi-Station Automatic Operation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -3011,15 +3042,9 @@ If the selected extended axis coordinate system already exists (i.e., calibratio
 
 Welding Feature Parameter Settings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-When creating a new welding project or importing an existing welding project, AIRLab will pop up the Welding Feature Parameter Settings dialog box. The user shall make selections according to the characteristics of the workpiece used and following the interactive guidance steps on the page. After completing the selection, proceed with the subsequent welding steps in the normal procedure.
+When creating a new welding project or importing an existing welding project, AIRLab opens the Welding Feature Parameter Settings pop-up. Make selections according to the workpiece features and follow the on-screen guidance. After completing your selections, proceed with the subsequent welding steps as usual. The welding feature configuration procedure is described below:
 
-The operation method for welding feature configuration is described in detail below:
-
-When creating or importing a welding project, the software interface automatically pops up the Welding Feature Parameter Settings window, which displays the current feature configuration in use by the software or the feature configuration recorded in the project file.
-
-To modify or view the welding feature parameters during project operation, click the menu bar at the top of the page: Welding (W) → Welding Feature Parameter Configuration to reopen the dialog box for operation.
-
-As shown in the figure below:
+When creating or importing a welding project, the software automatically opens the Welding Feature Parameter Settings pop-up, which displays the feature configuration currently used by the software or saved in the project file. To modify or view the welding feature parameters while using a project, select Welding (W) → Welding Feature Parameter Configuration from the top menu bar to reopen the pop-up, as shown below:
 
 .. figure:: analysis/import.png
 	:align: center
@@ -3033,9 +3058,7 @@ As shown in the figure below:
 
 	New Welding Project – Welding Feature Parameter Settings Pop-up
 
-If you confirm to use the current feature configuration, click the Confirm Use button in above Figures.If you need to reselect features, click the Reselect Features button in the figure to enter the page shown in the following Figure.
-
-There are three workpiece model construction methods available: Camera Acquisition, 3D File Integration, and SLAM Mapping.Click the corresponding icon; a welding feature description pop-up window (shown in the follow picture) will appear, displaying a detailed description of the currently selected method/feature.Please make a matching selection based on this description and the actual workpiece.
+To use the current feature configuration, click Confirm Use in the figures above. To reselect features, click Reselect Features to open the model construction method selection page shown below. There are three workpiece model construction methods: Camera Acquisition, 3D File Integration, and SLAM Mapping. Click the corresponding icon to open the Welding Feature Description pop-up, which displays a detailed description of the selected method/feature. Make your selection according to this description and the actual workpiece.
 
 .. figure:: analysis/model_struct.png
 	:align: center
@@ -3058,7 +3081,7 @@ If 3D File Inheritance is selected as the model construction method, click Next 
 	:align: center
 	:width: 6in
 
-	3D File Integration – 3D Box Girder Planar Feature
+	3D File Inheritance – Planar Features
 
 If Camera Acquisition is selected as the model construction method, click Next to proceed to the Vision Feature Selection page, as shown in the figure below. Determine whether the current workpiece is a Non-spline Feature or Spline Feature according to the welding feature description, then click Next to enter the subsequent feature selection page.
 
@@ -3155,37 +3178,72 @@ Considering that the four plane features currently have a priority order, when s
 .. important::
 	The interaction mode of the icon buttons on this page is different from that of other features. Clicking an icon button only opens the welding feature description pop-up window and does not perform a selection operation. Feature selection only takes effect when you click the Next button!
 
-After completing planar feature selection, click the Next button in above Figures to enter the Cylinder and Cone Feature Selection page, as shown in the figure below.
+After completing planar feature selection, click Next to enter the Cylinder and Cone Feature Selection page. This page provides five features: Short Cylinder, High Cylinder, Tall & Short Cylinders, Cone, and Small-Radius Cylinder. Make your selection according to the welding feature description and the actual workpiece.
 
-If the current workpiece does not involve cylinder or cone features, click Deselect and then click Next.If no cylinder or cone features have been selected, you may click Next directly.
+If the current workpiece does not involve cylinder or cone features, click Deselect to clear the current selection, then click Next. If no cylinder or cone feature is selected, click Next directly.
 
-.. figure:: analysis/short_cylinder.png
+.. figure:: analysis/welding_feature_short_cylinder.png
 	:align: center
 	:width: 6in
 
-	Cylinder & Cone Features – Select tall Cylinder Feature
+	Cylinder and Cone Features – Short Cylinder
 
-.. figure:: analysis/cancle_cylinder.png
+.. figure:: analysis/welding_feature_tall_cylinder.png
 	:align: center
 	:width: 6in
 
-	Cylinder & Cone Features – Deselect Feature
+	Cylinder and Cone Features – High Cylinder
 
-Following the cylinder and cone features is the planar relationship feature selection, as shown in the figure below.
+.. figure:: analysis/welding_feature_mixed_cylinders.png
+	:align: center
+	:width: 6in
 
-There are only two types of planar relationship features: small gap and large gap. After selecting according to the actual features of the workpiece, check whether the features listed under Selected Features on the page are correct. If correct, click Confirm Selection to complete the welding feature parameter configuration. The pop-up window will close automatically upon successful setup.
+	Cylinder and Cone Features – Tall and Short Cylinders
 
-.. figure:: analysis/large_gap.png
+.. figure:: analysis/welding_feature_cone.png
+	:align: center
+	:width: 6in
+
+	Cylinder and Cone Features – Cone
+
+If the workpiece has one or more cylindrical structures with a radius below 20 mm, select Small-Radius Cylinder. The following parameters appear and can be set according to the actual workpiece:
+
+- Plane Merge Normal Angle Threshold (°);
+- Minimum Plane Intersection Length (mm);
+- Structure Merge Intersection Distance Threshold (mm);
+- Minimum Retained Weld Length (mm).
+
+.. figure:: analysis/welding_feature_small_radius_cylinder.png
+	:align: center
+	:width: 6in
+
+	Cylinder and Cone Features – Small-Radius Cylinder and Parameter Settings
+
+After completing cylinder and cone feature selection, click Next to enter the Planar Relationship Feature Selection page. There are three types: Small Gap, Large Gap, and Acute V-Groove. Make your selection according to the actual workpiece:
+
+- Small Gap: Two planes intersect to form an intersection line, with a gap of less than 10 mm between the planes.
+- Large Gap: Two planes intersect to form an intersection line, with a gap of 10 mm or more between the planes.
+- Acute V-Groove: Two planes meet at an acute angle near their intersection line, forming a V-groove. The groove faces must be unobstructed so that the camera can capture them completely and clearly.
+
+.. figure:: analysis/welding_feature_small_gap.png
 	:align: center
 	:width: 6in
 
 	Planar Relationship Features – Small Gap
 
-.. figure:: analysis/small_gap.png
+.. figure:: analysis/welding_feature_large_gap.png
 	:align: center
 	:width: 6in
 
 	Planar Relationship Features – Large Gap
+
+.. figure:: analysis/welding_feature_acute_v_groove.png
+	:align: center
+	:width: 6in
+
+	Planar Relationship Features – Acute V-Groove
+
+After making your selection, check that the features listed under Selected Features are correct. Click Confirm Selection to complete the welding feature parameter configuration. The pop-up closes automatically after the settings are applied successfully.
 
 Welder Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
