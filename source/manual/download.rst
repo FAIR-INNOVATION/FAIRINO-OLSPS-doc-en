@@ -1,4 +1,4 @@
 AIRLab Software
 =======================================
 
-   :download:`FAIRINO-AIRLabSoftware-V2.5.0-20261030 <https://drive.google.com/drive/folders/11q-DAOBdKvL1xACG7s8KI-N5bUEGTd8u?usp=sharing>`
+   :download:`FAIRINO-AIRLabSoftware-V3.0.0-20261130 <https://console.zbox.filez.com/l/fuGqY1>`

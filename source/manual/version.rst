@@ -1,22 +1,27 @@
-Version V2.5.0
+Version V3.0.0
 ===================
-Date: 2026-10-27
+Date: 2026-11-27
 
 .. toctree::
     :maxdepth: 5
 
 
-- Added a fast-model fine-positioning algorithm for simple workpieces with planar small-gap features;
-    Path: AIRLab Software Analysis -> Engineering Module Analysis -> Fine Positioning
+- Improved the AIRLab weld editing module.
+    Path: AIRLab Software Analysis -> Engineering Module Analysis -> Weld editing
 
-    Description: For workpieces with planar small-gap features, fine-positioning calculation strategies can now be selected: "Fast Model" or "Average Model". Fast Model is used by default, reducing fine-positioning calculation time by approximately 40% compared with the previous algorithm.
+    Description: Adding segmented, continuous, and taught weld seams previously involved different operation states, and the module had become difficult to maintain. All three types now go through preprocessing before they are added, and the operation state is consistent throughout weld addition. The simpler module hierarchy reduces the maintenance effort needed to support additional special weld seam types.
 
-- Added support for groove and small-radius cylinder features;
-    Path: AIRLab Software Analysis -> Pop-ups and Other Pages -> Welding Feature Parameter Settings
+- Added collision model completion to AIRLab.
+    Path: AIRLab Software Analysis -> Pop-Ups and Other Pages -> Collision Model Completion
 
-    Description: Expanded the range of supported welding features to include feature recognition for acute V-shaped grooves and small-radius cylindrical workpieces.
+    Description: Camera-captured point clouds can now supplement parametric models, filling gaps in collision models for complex obstacle scenes. You can display the automatic ground model and adjust its height, size, and orientation to correct deviations immediately. Model parameters can now be adjusted with sliders. Models from different sources are managed in one place and can be shown or hidden individually.
 
-- Optimized the overall AIRLab workflow;
-    Path: AIRLab Software Analysis -> Engineering Module Analysis -> Model Construction
+- Added SLAM-based reverse modeling for small workpieces and batch modeling for 2D-like workpieces.
+    Path: AIRLab Software Analysis -> Pop-Ups and Other Pages -> Welding Feature Parameter Settings
 
-    Description: Integrated SLAM mapping into the Model Construction module with unified model source settings. SLAM modeling programs can now be created and run automatically in Structured Light and Oscillating Line Scan modes. Workpiece Positioning has been moved before Weld Editing so that the module order follows the actual operating sequence.
+    Description: The SLAM options in Welding Feature Parameter Settings now support small workpieces and 2D-like workpieces, expanding the range of workpieces that AIRLab can model.
+
+- Added guidance on adjusting camera capture parameters.
+    Path: Camera Capture Guide
+
+    Description: Covers camera measurement accuracy, capture recommendations for different materials, exposure time and gain ranges, and examples that pair workpiece photos with point clouds.

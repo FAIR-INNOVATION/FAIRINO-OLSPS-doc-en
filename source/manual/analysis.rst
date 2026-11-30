@@ -859,7 +859,7 @@ Operations after Modeling
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 After confirming that the model and weld seam information are correct, follow the subsequent Workpiece Positioning, Weld Editing, Fine Positioning, and Program sections to complete positioning, editing, and welding program execution.
 
-For SLAM workpieces, open "Welding (W) - Collision Model Parametric Completion" if the model used for collision detection needs to be completed. For details, see Collision Model Parametric Completion. Configure welding poses, capture poses, collision detection, and obstacle avoidance planning parameters in Pose Calculation Strategy Settings.
+For SLAM workpieces, open "Weld (W) > Collision model complet" if the model used for collision detection needs to be completed. For details, see the “Collision Model Completion” section. Configure welding poses, capture poses, collision detection, and obstacle avoidance planning parameters in Pose Calculation Strategy Settings.
 
 If an extended axis is imported, also set "Distance between Extended Axis Zero Point and Actual Zero Point" on the right side of the AIRLab interface. Move the robot to the configured extended-axis zero position, then move it as far as possible toward the outermost extended-axis position. Enter the absolute value of the traveled distance for this parameter.
 
@@ -1067,257 +1067,193 @@ Step 5: Click "Program → Generate Trajectory". The welding trajectory will be
 Step 6: After confirming that the trajectory is correct, proceed with simulation and then perform a simulated welding test.
 
 Weld editing
-~~~~~~~~~~~~~~~~~~~~~~~
-After importing the workpiece or successfully constructing the workpiece without a model, the workpiece model and weld seam data will be displayed in the 3D scene.
+~~~~~~~~~~~~~~~~~~~
 
-.. figure:: analysis/53.png
+After importing the workpiece model or completing model construction, check the workpiece and weld recognition results in the 3D scene. In Weld Editing, you can add ordinary recognized weld seams directly. To divide a weld seam, connect multiple seams, or create a taught weld seam, complete preprocessing first and then use Weld Seam Selection to add it. Once the seams are in the list, you can group them, edit them, or filter them for batch modification.
+
+Weld Seam Preprocessing
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Click the hourglass icon in the Weld Editing header to open **Weld preproc**. This window provides three options: **Set Seg. Weld**, **Set Cont. Weld**, and **Set taught weld**.
+
+.. figure:: analysis/v300_weld_preprocessing.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Editing Scene
+	Weld Seam Preprocessing icon and window
 
-Click the plus sign under Weld Editing, then click "Batch Add Weld Seams" to open the Weld Seam Selection dialog box. This dialog box categorizes all currently identified weld seams into "Flat Welding" and "Vertical Welding", as shown below.
+**Set up segmented weld seams**
 
-.. figure:: analysis/all_not_selected.png
+1. Click **Set Seg. Weld** and select the original weld seam you want to divide. An original seam already used in a continuous weld seam is unavailable here.
+2. Set the segmentation parameters for the selected seam type. For the arc shown below, enter the **Seg count** and click **Pre-seg**. Check the length of each segment in the **Seg weld list** and review the segments in the scene.
+3. When the result is correct, click **Confirm seg**. To change an existing segmentation, select the original weld seam and use **Reset seg**.
+
+.. figure:: analysis/v300_weld_segment_preview.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Selection Pop-up for Non-Spline Workpieces
+	Segmentation parameters and results
 
-According to actual requirements, check the weld seams to be added. A "Select All" button is also provided; clicking it will automatically select all weld seams in that category for convenient addition, as shown below.
+**Set up continuous weld seams**
 
-.. figure:: analysis/bulk_add.png
+1. Click **Set Cont. Weld**. In **Add continuous weld**, select at least two original weld seams that connect end to end, in the order they connect. After you select a seam, only seams that can extend the connection remain selectable. Original seams already used in a segmented seam or another continuous seam are unavailable.
+2. Click **Complete**. The new combination appears in the list of configured continuous weld seams with a name assigned by AIRLab, such as C(1,3). Click **Reset selection** to select the seams again.
+3. To separate a configured continuous weld seam, select it in the list and click **Cancel continuous**. Once the original seams become selectable again, you can configure them again.
+
+.. figure:: analysis/v300_weld_continuous_selection.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Selection Pop-up – Select All
+	Select the original weld seams in connection order
 
-On the right side of each weld seam number, there is a properties button. Clicking it allows you to set the properties for that weld seam when added. The main adjustable parameters are as follows:
-
-- Reverse: Whether to reverse the direction of the weld seam when adding it.
-
-- Segment Type: For arc weld seams, you can choose whether to add the seam in segments.
-
-.. figure:: analysis/see_properties.png
+.. figure:: analysis/v300_weld_continuous_result.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Add Properties – Linear Weld Seam
+	Configured continuous weld seams and their component seams
 
-.. figure:: analysis/selected_part.png
+**Set up taught weld seams**
+
+1. Click **Set taught weld**. Check the workpiece name, select the current pose or a point from the point library, and click **Get feature pts**.
+2. Click **+** beside the taught weld list to create a weld seam. Select it and click **Set pt**. In the point settings window, choose the weld seam type and record the points in order.
+3. For a straight seam, record the start and end points. For an arc, record the start, intermediate, and end points. Save the points, check the teaching status in the list, and click **Confirm Settings**.
+
+.. figure:: analysis/v300_weld_teaching_setup.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Add Properties – Arc Properties
+	Taught weld setup and taught weld list
 
-AIRLab also provides a continuous weld seam option, which treats multiple connected weld seams as one complete continuous weld seam for subsequent operations. To add a continuous weld seam, click the plus sign under Weld Editing, then click "Add Continuous Weld Seam". The Add Continuous Weld Seam dialog box opens, as shown below.
+**Clear or reset preprocessing**
 
-.. figure:: analysis/ContinueWeld_1.png
-	:align: center
-	:width: 6in
-
-	Add Continuous Weld Seam Dialog Box
-
-Select the desired continuous weld seam numbers by selecting their check boxes. AIRLab disables weld seams that are not connected to the selected weld seam and leaves only the connected weld seams available for selection.
-
-.. figure:: analysis/ContinueWeld_2.png
-	:align: center
-	:width: 6in
-
-	Continuous Weld Seam Selection
-
-After selecting the desired continuous weld seams, click "Complete Selection". If a weld seam was selected by mistake, click "Reset Selection" to select the weld seams again. The selected weld seams are added to the "Selected Weld Seams" list below.
-
-.. figure:: analysis/ContinueWeld_3.png
-	:align: center
-	:width: 6in
-
-	Continuous Weld Seam Selection Completed
-
-You can bind welding processes to the weld seams in the selection list and set the reverse parameter for individual weld seams, as shown below.
-
-.. figure:: analysis/ContinueWeld_4.png
-	:align: center
-	:width: 6in
-
-	Continuous Weld Seam Addition - Parameter Editing
-
-After editing the continuous weld seam parameters, click "Confirm Add". The continuous weld seam is added to the weld seam list, as shown below.
-
-.. figure:: analysis/ContinueWeld_5.png
-	:align: center
-	:width: 6in
-
-	Continuous Weld Seam Added
-
-After a continuous weld seam has been added, if you open the batch-add dialog box again, the check boxes of the already-added weld seams display the corresponding status and cannot be selected for duplicate addition.
-
-.. figure:: analysis/ContinueWeld_6.png
-	:align: center
-	:width: 6in
-
-	Duplicate Addition Status
-
-The same plus-sign menu now also provides an "Add Teaching Weld Seam" option. A teaching weld seam is manually taught and does not undergo visual recognition. Its addition dialog box is shown below.
-
-.. figure:: analysis/tech_weld_1.png
-	:align: center
-	:width: 8in
-
-	Add Teaching Weld Seam Dialog Box
-
-The steps for adding teaching weld seams are as follows. If a workpiece has already been imported, the workpiece name is filled in automatically; otherwise, enter a name first. Then move the robot to a suitable photographing pose (or select a recorded point from the Point Library), and click "Acquire Features and Points" to photograph and verify the current feature, as shown below.
-
-.. figure:: analysis/tech_weld_2.png
-	:align: center
-	:width: 8in
-
-	Teaching Weld Seam Feature Acquisition
-
-Click the plus button to the right of "Teaching Weld Seam List" to add the weld seams to be used for subsequent welding. Because these weld seams have not yet been configured, the Status column displays them in red as incomplete, as shown below.
-
-.. figure:: analysis/tech_weld_3.png
-	:align: center
-	:width: 5in
-
-	Adding Teaching Weld Seams to the List
-
-Select the target weld seam in the list, and click "Set Points" below.
-
-.. figure:: analysis/tech_weld_4.png
-	:align: center
-	:width: 5in
-
-	Teaching Weld Seam Point Setting
-
-The "Set Teaching Points" dialog box opens. Use the Weld Seam Type drop-down list to select the type of weld seam to teach. Straight and arc teaching weld seams are currently supported, as shown below.
-
-.. figure:: analysis/tech_weld_5.png
-	:align: center
-	:width: 5in
-
-	Teaching Weld Seam Setting - Straight Line
-
-.. figure:: analysis/tech_weld_6.png
-	:align: center
-	:width: 5in
-
-	Teaching Weld Seam Setting - Arc
-
-The icons above the point list are, from left to right: 1. Record Current Point, 2. Move to Selected Point, 3. Modify Point, and 4. Delete Point. For subsequent operations, select a point in the list below and click the corresponding icon to add, delete, or modify the point. The completed point settings are shown below.
-
-.. figure:: analysis/tech_weld_7.png
-	:align: center
-	:width: 5in
-
-	Teaching Weld Seam Point Setting - Straight Line
-
-.. figure:: analysis/tech_weld_8.png
-	:align: center
-	:width: 5in
-
-	Teaching Weld Seam Point Setting - Arc
+To remove preprocessing for one weld seam type, use the corresponding clear button for segmented, continuous, or taught weld seams. To clear all preprocessing results, click **Clear preproc**.
 
 .. important::
-	Note: A straight line requires two taught points: a start point and an end point. An arc requires three taught points: a start point, an intermediate point, and an end point.
+	If the affected weld seams are already in the weld list, check the confirmation prompt before changing, resetting, or clearing their preprocessing settings. If AIRLab removes these seams from the list, any edits made to them in the list are lost.
 
-After completing the point settings, click "Save" below. The status of every weld seam whose points have been set changes to green and is shown as completed, as illustrated below.
-
-.. figure:: analysis/tech_weld_9.png
-	:align: center
-	:width: 5in
-
-	Completed Status in the Teaching Weld Seam List
-
-After confirming that all teaching weld seams have been configured, click "Confirm Settings" below to finish adding them. The teaching weld seams are also added to the Weld Editing program tree, and are displayed as dashed lines in the scene, as shown below.
-
-.. figure:: analysis/tech_weld_10.png
-	:align: center
-	:width: 5in
-
-	Teaching Weld Seam Addition Completed
-
-After all weld seams have been added, you can click the "Filter" icon on the "Weld Editing" header to filter the weld seams and uniformly set parameters for the added seams, as shown below.
-
-.. figure:: analysis/weld_fileter.png
+.. figure:: analysis/v300_weld_segment_reset_prompt.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Filtering
+	Confirmation prompt for clearing the current segmentation settings
 
-First, set the filtering conditions. Based on the welding position, you can choose to filter "Flat Welding", "Vertical Welding", or "All Weld Seams". There are two filtering criteria available for selection: "Weld Seam Length" and "Welding Process". After setting and checking the corresponding criteria, click the "Filter" button to filter out the weld seams that meet the conditions, and they will be listed in the "Filtered Weld Seam List" below.
+Add Weld Seams
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-After checking the corresponding filtered weld seams, you can perform batch modifications based on the entered welding parameters. Two welding parameters are available for filling: "Weld Indentation" and "Welding Process". After setting and checking the corresponding options, click the "Batch Modify" button to apply the set parameters to the selected weld seams.
+Click **+** in Weld Editing to open **W.Seam Select**. Use this window to add ordinary recognized seams and any segmented, continuous, or taught seams prepared in preprocessing. Weld seams appear in lists by welding position, such as flat, vertical, or mixed. Select individual seams or use **All** or **None** for the current category.
 
-.. figure:: analysis/weld_filter_and_set_result.png
+.. figure:: analysis/v300_weld_selection.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Filtering – Batch Modify
+	Weld seam selection and sorting strategies
 
-For the welding of workpieces with spline features, Spline Feature must be selected first in the Welding Feature Parameter Configuration module. When adding weld seams, the Weld Seam Selection pop-up window is displayed as shown in the figure below. The Number of Selected Weld Seam Points on the page is non-editable, as it is a result of model construction.
+Click **Prop.** beside a seam number to set its properties before adding it. For an ordinary or segmented seam, set the direction and welding process using the options shown. For a continuous seam, the direction applies to the whole seam. To assign a process to one segment, select it under **Single seg weld**, then set its welding process. After setting the properties, check that the seams you want to add are selected.
 
-.. figure:: analysis/seamedit1.png
+.. figure:: analysis/v300_weld_segment_properties.png
 	:align: center
 	:width: 6in
 
-	Weld Seam Selection Pop-up--Workpiece with Spline Features
+	Properties for adding a segmented weld seam
 
-If segmentation is required, set Enable Segmentation to Yes in the figure, and the page will be displayed as shown below.
-
-.. figure:: analysis/seamedit2.png
+.. figure:: analysis/v300_weld_continuous_properties.png
 	:align: center
 	:width: 6in
 
-	Spline Curve Weld Seam--Segmentation
+	Properties for adding a continuous weld seam
 
-First, set the Start Point and End Point, ensuring they fall within the range of the total number of points of the entire weld seam. For example, if the selected weld seam in the figure has a total of 36 points, the range of the number of points for the start and end points is [1,36]. After completing the settings, click the + icon on the page to add the segmented weld seam, as shown in the figure below.
+Choose manual sorting, automatic sorting for all seams, or automatic sorting for unadded seams only. For automatic sorting, set **Auto sort start weld** and click **Weld sorting**. Open **Weld order preview** to check the order. To adjust it manually, select a seam in the preview and use the up or down arrow.
 
-.. figure:: analysis/seamedit3.png
+.. figure:: analysis/v300_weld_order_preview.png
 	:align: center
 	:width: 6in
 
-	Add Segmented Weld Seam
+	Weld order preview
 
-If additional segments need to be added to the current weld seam, reset the Start Point and End Point and follow the same steps as above, as shown in the figure below.
+After checking the selection and order, click **Confirm** in **W.Seam Select**. Check the resulting seams and their type labels in the weld list, such as recognized, segmented, continuous, or taught.
+
+.. figure:: analysis/v300_weld_list_after_add.png
+	:align: center
+	:width: 6in
+
+	Weld list after adding seams
+
+Group Weld Seams
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+After adding weld seams, you can put related seams into a group. Each weld seam in the group retains its own type and settings.
+
+1. Click the group icon in the Weld Editing header to open **Group settings**, then enter a group name.
+2. Click **+** beside **Selected weld list**. In **Add weld to group**, select the seams to include and confirm your selection.
+3. Check the selected weld list. Adjust the order or remove any seams as needed, then click **Create group**.
+
+.. figure:: analysis/v300_weld_group_settings.png
+	:align: center
+	:width: 6in
+
+	Group settings and selected weld list
+
+.. figure:: analysis/v300_weld_group_result.png
+	:align: center
+	:width: 6in
+
+	Weld list after creating groups
+
+Edit Weld Seams
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Select the target seam in the weld list and click the pencil icon to open **Weld Ed**. Set the parameters for the selected seam type and click **Confirm** to save. For details about the parameters, see the “Welding seam edit pop-up window” subsection.
+
+Adjust ordinary recognized weld seams and segmented weld seams using the options shown in the dialog. For example, when editing a segmented arc, select an intermediate point under **Sim robot display** and click **Display** to view the robot pose at that point in the 3D scene. The points available depend on the weld seam type.
+
+.. figure:: analysis/v300_weld_edit_segment.png
+	:align: center
+	:width: 6in
+
+	Segmented arc editing and simulated robot display
+
+For a continuous weld seam, you can reverse the entire seam and set the start and end indentation and the approach and retract points. To adjust the point offset, pose, or welding process of one of its segments, enable single-segment editing and select the segment you want to edit. Disable single-segment editing before changing the direction, indentation, or approach and retract points of the entire seam.
+
+.. figure:: analysis/v300_weld_edit_continuous.png
+	:align: center
+	:width: 6in
+
+	Editing parameters for the entire continuous weld seam
+
+.. figure:: analysis/v300_weld_edit_continuous_segment.png
+	:align: center
+	:width: 6in
+
+	Single-segment editing for a continuous weld seam
+
+After adding a taught weld seam, you can change its taught points or common settings in the editing dialog. Once you finish editing the weld seams, proceed to fine positioning.
 
 .. important::
-	Segmentation must be complete, and the end point of one segment must coincide with the start point of the next segment.
+	For plug workpieces, editing the weld seams only requires binding the corresponding plug workpiece process.
 
-.. figure:: analysis/seamedit4.png
+After editing the weld seams for a plug workpiece, click **Generate Welding Program** in Weld Editing. The plug welding program appears under **Program**. See the Program section for generating trajectories and running programs.
+
+Filter and Batch Modify Weld Seams
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Click the filter icon in the Weld Editing header to open **Weld filtering**. Choose non-continuous or continuous under **Weld type**, then select and set the conditions you want to use and click **Filter**.
+
+- **Non-continuous weld seams**: Filter by welding position, seam length, or welding process. You can batch modify the start indentation, end indentation, or welding process of the selected results. AIRLab skips taught weld seams when setting indentation in a batch.
+- **Continuous weld seams**: Filter by welding position or seam length. You can batch modify the start and end indentation of entire seams and apply welding processes to their individual segments according to welding position.
+
+.. figure:: analysis/v300_weld_filter_non_continuous.png
 	:align: center
 	:width: 6in
 
-	Continue Adding Segmented Weld Seams
+	Non-continuous weld seam filter results and batch modification options
 
-After completing the weld seam segmentation, click the Confirm button in the figure, and the added segmented weld seams will be displayed in the weld seam list.
-
-.. figure:: analysis/seamedit5.png
+.. figure:: analysis/v300_weld_filter_continuous.png
 	:align: center
 	:width: 6in
 
-	Segmented Weld Seam Added
+	Continuous weld seam filter results and batch modification options
 
-If the weld needs to be re-edited, select the weld, click the edit icon at the top of the module, and complete the parameter settings in the 'Seam edit' popup.
-
-.. figure:: analysis/weld_seam_edit_non_spline.png
-	:align: center
-	:width: 6in
-
-	Weld Seam Editing--Non-spline Weld Seam
-
-.. figure:: analysis/spline_edit2.png
-	:align: center
-	:width: 6in
-
-	Weld Seam Editing--Spline Weld Seam
-
-The meaning of each editing item is described in Section 3.7.11, Weld Seam Editing Dialog. After editing all weld seams, proceed to fine positioning.
-
-.. important::
-	For the editing of plug workpieces, it is only necessary to bind the plug workpiece process.
-
-After completing the weld seam editing for plug workpieces, click the "Weld Seam Editing" module and then click the "Generate Welding Program" button. A plug welding program will be generated under the "Program" node. Subsequent operations such as generating trajectories for the created welding nodes or running the program can be performed; see the Program section for details.
+Select the seams to modify in **Filtered weld list**. In **Weld Param Setup**, select the parameters to change and enter the new values. Click **Batch modify**.
 
 Fine pose
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2236,13 +2172,7 @@ Welding seam edit pop-up window
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 - Non-continuous Weld Seam Editing
 
-Click the "weld seam" module. After adding a weld seam, click the edit icon—this will bring up the Weld Seam Editing pop-up window in the 3D scene, as shown in the figure. Below is an introduction to all editing items:
-
-.. figure:: analysis/weldEdit1.png
-	:align: center
-	:width: 4in
-
-	Weld Seam Selection Pop-up--Workpiece with Non-spline Features
+Select the target weld seam in the weld list and click the edit icon. For the non-spline parameter layout, see the segmented arc example in “Edit Weld Seams”.
 
 .. figure:: analysis/spline_edit1.png
 	:align: center
@@ -2302,23 +2232,7 @@ For weld seams that require binding to a welding process:
 
 - Continuous Weld Seam Editing
 
-As with a non-continuous weld seam, select the target weld seam and click the edit icon to open the corresponding Weld Seam Editing dialog box, as shown below.
-
-.. figure:: analysis/ContinueWeld_edit_1.png
-	:align: center
-	:width: 5in
-
-	Weld Seam Editing Dialog Box - Continuous Weld Seam
-
-The parameters have the same meanings as those for a non-continuous weld seam. When editing an entire continuous weld seam, however, only the approach and retract points of the complete weld seam can be edited. To edit an individual weld seam segment, select "Yes" for "Enable Single-Segment Editing". The interface changes as shown below.
-
-.. figure:: analysis/ContinueWeld_edit_2.png
-	:align: center
-	:width: 5in
-
-	Continuous Weld Seam - Single-Segment Editing
-
-The editing parameters are then the same as those for a non-continuous weld seam, and the editing result for the individual segment is updated accordingly in the 3D scene.
+Open the dialog as you would for a non-continuous weld seam. For the entire continuous seam, you can change its direction, start and end indentation, and approach and retract points. For single-segment editing, enable the option and select the segment you want to edit. Then adjust the point offset, welding pose, or welding process for that segment. For examples of whole-seam and single-segment editing, see “Edit Weld Seams”.
 
 - Teaching Weld Seam Editing
 
@@ -2332,7 +2246,7 @@ Like ordinary weld seams, teaching weld seams can also be edited. The editable p
 
 "Modify Teaching Points" and "Modify Teaching Weld Seam Common Configuration" are settings unique to teaching weld seams. The meanings of the other options are the same as the corresponding editing parameters for ordinary weld seams.
 
-Modify Teaching Points: Click the button to open the Modify Teaching Points dialog box, as shown below. The operation is the same as the point-setting process described in the "Weld Editing" section. See that section for details.
+Modify Teaching Points: Click the button to open the Modify Teaching Points dialog box, as shown below. For the order in which to record points, see “Set up taught weld seams” in “Weld Seam Preprocessing”.
 
 .. figure:: analysis/tech_weld_edit2.png
 	:align: center
@@ -3072,8 +2986,28 @@ To use the current feature configuration, click Confirm Use in the figures above
 
 	Model Construction Method – Camera Acquisition Description Pop-up Display
 
-.. important::
-	If SLAM Mapping is selected as the model construction method, the Next button on the page will switch to Finish. Click this button directly to complete the welding feature parameter configuration.
+If you select SLAM Mapping as the model construction method, choose the SLAM type that matches the workpiece.
+
+- After selecting "SLAM - Box", click "Finish".
+- After selecting "SLAM-2D-like Part" or "SLAM-Small Part", click "Next". As with ordinary planar features, select planar features, cylindrical features, and plane relationship features in that order, then click "Finish". If the workpiece has no cylindrical features, skip that step.
+
+.. figure:: analysis/v300_slam_box.png
+	:align: center
+	:width: 6in
+
+	Model Construction Method – SLAM - Box
+
+.. figure:: analysis/v300_slam_2d_like_workpiece.png
+	:align: center
+	:width: 6in
+
+	Model Construction Method – SLAM-2D-like Part
+
+.. figure:: analysis/v300_slam_small_workpiece.png
+	:align: center
+	:width: 6in
+
+	Model Construction Method – SLAM-Small Part
 
 If 3D File Inheritance is selected as the model construction method, click Next to proceed to the Planar Feature Selection page, as shown in the figure below.
 
@@ -3756,31 +3690,59 @@ The system statuses monitored by AIRLab vary with the selected mode. In the defa
 
 	System Status - Slave Station Mode
 
-Collision Model Parametric Completion
+Collision Model Completion
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The Collision Model Parametric Completion function is primarily aimed at modeling collision models for relatively complex large workpieces. The operation steps are as follows:
+Select "Weld (W) > Collision model complet" to complete environment and workpiece models for collision detection.
 
-Click the "Start Point Selection" button, then the points on the model become selectable. You can set the size of the points in "Weld Endpoint Zoom Factor". Please complete the selection of four points according to the instructions. Once the four points are determined, a thin surface will be formed. Based on the actual workpiece structure, set the Thickness, Direction, and Expansion Thickness.
+**Environment Model Completion**
 
-After setting the parameters, click the "Set Properties" button, then click the "Model" button to complete the modeling of this model body. Repeat the above steps to model other model bodies. After all are completed, click the "End Point Selection" button to make the points on the model non-selectable again.
+Capture the environment point cloud with the workpiece absent from the actual scene. Avoid capturing the robot and extended axes. You can reuse the environment model after changing workpieces or projects as long as the physical environment stays the same.
 
-.. important::
-	After a point is selected, it turns yellow. Before all four points have been selected, clicking a selected point again will cancel the selection. If you find an error in the generated model body after selecting the four points, click "Delete" to clear the selected model body and re-select.
+Expand "Env model completion" and click the pencil icon to open its settings. For Structured Light or Swing Line Scan, click "Capture". For Fixed Line Scan, click "Start this scan" and then "End this scan".
 
-.. figure:: analysis/collision_make_up.png
+.. figure:: analysis/v300_collision_env_capture.png
 	:align: center
-	:width: 3.5in
+	:width: 6in
 
-	Collision Model Parametric Completion Pop-up
+	Environment Model Completion – Structured Light
 
-- Show All Model Bodies: Displays all modeled model bodies in the 3D scene of the interface.
-- Hide All Model Bodies: Hides all modeled model bodies so they are no longer displayed.
-- Thickness: The thickness of the thin surface formed by the four points. After setting, the thin surface will be thickened along the Z-axis direction.
-- Direction: Divided into Forward and Reverse. Determine the selection based on the actual workpiece structure and the direction of model thickening shown in the 3D scene.
-- Expansion Thickness: If the thin surface formed by the four points is inconsistent with the actual workpiece structure at the edges, you can set the expansion thickness. The thin surface will expand outward based on its center point.
+.. figure:: analysis/v300_collision_env_fixed_scan.png
+	:align: center
+	:width: 6in
 
-.. important::
-	The modeling of model bodies will affect the effectiveness of the obstacle avoidance function in subsequent steps. Please ensure that the model bodies are as consistent as possible with the actual workpiece structure.
+	Environment Model Completion – Fixed Line Scan
+
+In the preview, white points are already in use and yellow points are from the current capture. If the capture contains noise, click "Discard this cloud" and capture again. Once you have checked the point cloud, click "End gen model".
+
+**Workpiece Model Completion**
+
+Make sure the workpiece is present in both the actual scene and the software's 3D scene. Expand "Workpiece model completion" and click the pencil icon next to the model you want to complete. The completed model follows the workpiece and project. Avoid capturing the robot and extended axes.
+
+- **Auto ground model**: Click "Gen ground". To adjust the ground position or coverage, set the ground height, ground size, roll offset, and pitch offset, then click "Update ground".
+
+  .. figure:: analysis/v300_collision_auto_ground.png
+     :align: center
+     :width: 6in
+
+     Workpiece Model Completion – Auto Ground Model
+
+- **Param completion model**: Click "Start pnt. select." and select four weld endpoints in order along the boundary of the area to complete. Click "End selection" when finished. Select the model in the list and set the thickness, thickening direction, and plane outward offset. Click "Update params" and then "Gen modeling".
+
+  .. figure:: analysis/v300_collision_parametric.png
+     :align: center
+     :width: 6in
+
+     Workpiece Model Completion – Parametric Completion Model
+
+- **Capture completion model**: Select Structured Light, click "Capture", and inspect the point cloud preview. If the capture contains noise, click "Discard this cloud" and capture again. Once you have checked the point cloud, click "End gen model".
+
+  .. figure:: analysis/v300_collision_workpiece_capture.png
+     :align: center
+     :width: 6in
+
+     Workpiece Model Completion – Point Cloud Preview
+
+Use the icons next to each model to edit, delete, or toggle its visibility. After generating the model, check that it matches the actual structure in the 3D scene.
 
 Custom Icon Settings
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

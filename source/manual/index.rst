@@ -10,6 +10,7 @@ AIRLab Software User Manual
     quick_start
     analysis
     plug
+    camera_capture
 
 Changelog
 ==================

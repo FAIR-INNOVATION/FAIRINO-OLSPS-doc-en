@@ -176,6 +176,30 @@ body {
     height: auto;
 }
 
+.rst-content table.camera-example-table {
+    table-layout: fixed;
+}
+
+.rst-content table.camera-example-table th,
+.rst-content table.camera-example-table td {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    padding: 8px;
+}
+
+.rst-content table.camera-example-table img {
+    display: block;
+    width: auto;
+    max-width: 94%;
+    max-height: 10rem;
+    object-fit: contain;
+    margin: auto;
+}
+
+.rst-content table.camera-example-table td:last-child {
+    text-align: left !important;
+}
+
 @media screen and (max-width: 480px) {
     .rst-content figure.figure-row .figure-row-images {
         gap: 6px;
